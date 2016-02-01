@@ -1,3 +1,3 @@
 Welcome to the Igor wiki! :-D
 
-@http://tanzfisch.github.io/Igor/
+[Igor's GitHub Page](http://tanzfisch.github.io/Igor/)
