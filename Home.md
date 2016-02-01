@@ -1,5 +1,7 @@
-Welcome to the Igor wiki! :-D
+Welcome to the Igor wiki!
 
-[Igor's GitHub Page](http://tanzfisch.github.io/Igor/)
+nothing here yet ...
 
-follow me on [facebook](https://www.facebook.com/IgorThreeD/)
+but you can follow me on [fb/IgorThreeD](https://www.facebook.com/IgorThreeD/)
+
+or [Igor's GitHub Page](http://tanzfisch.github.io/Igor/)
