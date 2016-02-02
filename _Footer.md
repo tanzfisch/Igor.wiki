@@ -1,1 +1,1 @@
-but you can follow me on [fb/IgorThreeD](https://www.facebook.com/IgorThreeD/)
+[fb/IgorThreeD](https://www.facebook.com/IgorThreeD/)
