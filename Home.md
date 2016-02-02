@@ -2,7 +2,7 @@ Welcome to the Igor wiki!
 
 nothing here yet ...
 
-[blub]
+[[blub]]
 
 but you can follow me on [fb/IgorThreeD](https://www.facebook.com/IgorThreeD/)
 
