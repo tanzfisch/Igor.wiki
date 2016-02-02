@@ -1,1 +1,1 @@
-[fb/IgorThreeD](https://www.facebook.com/IgorThreeD/)
+[Igor's GitHub Page](http://tanzfisch.github.io/Igor/)
