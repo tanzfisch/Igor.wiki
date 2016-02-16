@@ -18,6 +18,4 @@
 
 [[09 Widgets]]
 
-[[2D Rendering Example]]
-
 [[Voxel Example]]
