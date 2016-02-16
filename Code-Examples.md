@@ -4,9 +4,9 @@
 
 [[02 Mouse]]
 
-[[03 2D]]
+[[03 2D Rendering]]
 
-[[04 3D]]
+[[04 3D Rendering]]
 
 [[05 Voxels]]
 
