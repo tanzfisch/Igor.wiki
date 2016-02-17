@@ -81,7 +81,7 @@ Let's have a look at the next method called run.
         con_endl("run");
 
         // starts the applications endless loop
-	iApplication::getInstance().run();
+        iApplication::getInstance().run();
     }
 
 It basically does only one thing. It calls the applications run method which contains the main loop of Igor. `run` will not return until we tell Igor to stop. And we gonna do that in our last method called onHandle.
