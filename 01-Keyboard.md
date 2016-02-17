@@ -33,25 +33,25 @@ Let's have a look at the implementation part now. So there is an other new inclu
 
 We need that so we can register our callbacks to some key press or release events. Which happens in our init method. Let's have a look at that init method. First we setup and open a window.
 
-        // init window
-        _window.setTitle("Keyboard Example");
-        // opening the window will result in a warning since we have no view to render to defined. but for this example we don't need anything to render
-        _window.open(); 
-        // need to know when the window was closed so we can shut down the application
-        _window.registerWindowCloseDelegate(WindowCloseDelegate(this, &KeyboardExample::onCloseWindow));
+    // init window
+    _window.setTitle("Keyboard Example");
+    // opening the window will result in a warning since we have no view to render to defined. but for this example we don't need anything to render
+    _window.open(); 
+    // need to know when the window was closed so we can shut down the application
+    _window.registerWindowCloseDelegate(WindowCloseDelegate(this, &KeyboardExample::onCloseWindow));
 
 As you probably noticed there is a warning during runtime. I means that the window was opened even though there was no view attached to it. So it is allowed to have a window without a view but in generall it does not make sence there for this warning reminds you of that when you accidentally forgot to register a view to the window.
 
 And than we register some callbacks to keyboard events.
 
-        // registers a callback to the key pressed event. called when any key was pressed
-        iKeyboard::getInstance().registerKeyDownDelegate(iKeyDownDelegate(this, &KeyboardExample::onKeyPressed));
-        // registers a callback to the key release event. called when any key was released
-        iKeyboard::getInstance().registerKeyUpDelegate(iKeyUpDelegate(this, &KeyboardExample::onKeyReleased));
-        // registers a callback to the specific key pressed event. In this case the ESC key. called only when the esc key was pressed
-        iKeyboard::getInstance().registerKeyDownDelegate(iKeyDownSpecificDelegate(this, &KeyboardExample::onKeyESCPressed), iKeyCode::ESC);
-        // registers a callback to the ASCII input event. called for every ascii input event
-        iKeyboard::getInstance().registerKeyASCIIDelegate(iKeyASCIIDelegate(this, &KeyboardExample::onKeyASCIIInput));
+    // registers a callback to the key pressed event. called when any key was pressed
+    iKeyboard::getInstance().registerKeyDownDelegate(iKeyDownDelegate(this, &KeyboardExample::onKeyPressed));
+    // registers a callback to the key release event. called when any key was released
+    iKeyboard::getInstance().registerKeyUpDelegate(iKeyUpDelegate(this, &KeyboardExample::onKeyReleased));
+    // registers a callback to the specific key pressed event. In this case the ESC key. called only when the esc key was pressed
+    iKeyboard::getInstance().registerKeyDownDelegate(iKeyDownSpecificDelegate(this, &KeyboardExample::onKeyESCPressed), iKeyCode::ESC);
+    // registers a callback to the ASCII input event. called for every ascii input event
+    iKeyboard::getInstance().registerKeyASCIIDelegate(iKeyASCIIDelegate(this, &KeyboardExample::onKeyASCIIInput));
 
 So that's it for the initialisation. Let's have a look at the deinit method too.
 
