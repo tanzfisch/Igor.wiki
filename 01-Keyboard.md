@@ -40,7 +40,9 @@ We need that so we can register our callbacks to some key press or release event
         // need to know when the window was closed so we can shut down the application
         _window.registerWindowCloseDelegate(WindowCloseDelegate(this, &KeyboardExample::onCloseWindow));
 
-and than we register some callbacks to keyboard events.
+As you probably noticed there is a warning during runtime. I means that the window was opened even though there was no view attached to it. So it is allowed to have a window without a view but in generall it does not make sence there for this warning reminds you of that when you accidentally forgot to register a view to the window.
+
+And than we register some callbacks to keyboard events.
 
         // registers a callback to the key pressed event. called when any key was pressed
         iKeyboard::getInstance().registerKeyDownDelegate(iKeyDownDelegate(this, &KeyboardExample::onKeyPressed));
