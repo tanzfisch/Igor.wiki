@@ -6,4 +6,6 @@ The code for this example can be found in the folder examples/02 Mouse. In a vs[
 
 ![Mouse](https://github.com/tanzfisch/Igor/blob/gh-pages/screenshots/Mouse.png)
 
-# KeyboardExample class
+# MouseExample class
+
+TODO
