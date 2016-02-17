@@ -55,16 +55,16 @@ And than we register some callbacks to keyboard events.
 
 So that's it for the initialisation. Let's have a look at the deinit method too.
 
-        // unregisters all callbacks. in principle this is optional because we shut down here anyway but if you want a clean shutdown you should do that
-        iKeyboard::getInstance().unregisterKeyASCIIDelegate(iKeyASCIIDelegate(this, &KeyboardExample::onKeyASCIIInput));
-        iKeyboard::getInstance().unregisterKeyDownDelegate(iKeyDownDelegate(this, &KeyboardExample::onKeyPressed));
-        iKeyboard::getInstance().unregisterKeyUpDelegate(iKeyUpDelegate(this, &KeyboardExample::onKeyReleased));
-        iKeyboard::getInstance().unregisterKeyDownDelegate(iKeyDownSpecificDelegate(this, &KeyboardExample::onKeyESCPressed), iKeyCode::ESC);
+    // unregisters all callbacks. in principle this is optional because we shut down here anyway but if you want a clean shutdown you should do that
+    iKeyboard::getInstance().unregisterKeyASCIIDelegate(iKeyASCIIDelegate(this, &KeyboardExample::onKeyASCIIInput));
+    iKeyboard::getInstance().unregisterKeyDownDelegate(iKeyDownDelegate(this, &KeyboardExample::onKeyPressed));
+    iKeyboard::getInstance().unregisterKeyUpDelegate(iKeyUpDelegate(this, &KeyboardExample::onKeyReleased));
+    iKeyboard::getInstance().unregisterKeyDownDelegate(iKeyDownSpecificDelegate(this, &KeyboardExample::onKeyESCPressed), iKeyCode::ESC);
 
-        // closes the window if it was not closed already
-        _window.close();
-        // unregisters an other callback
-        _window.unregisterWindowCloseDelegate(WindowCloseDelegate(this, &KeyboardExample::onCloseWindow));
+    // closes the window if it was not closed already
+    _window.close();
+    // unregisters an other callback
+    _window.unregisterWindowCloseDelegate(WindowCloseDelegate(this, &KeyboardExample::onCloseWindow));
 
 Pretty self explanatory. Also in the implementation of our callbacks there is nothing suprising except for onCloseWindow.
 
