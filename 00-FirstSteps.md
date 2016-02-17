@@ -64,7 +64,7 @@ Let's have a look at the constructor of the FirstSteps class.
 
 `con_endl("ctor");`
 
-The very first thing is using the console to print some status on the console. `con_endl` is a _normal_ message that has a line break in the end. Check out iConsole.h for more interfaces like con_assert, con_debug, con_err and more.
+The very first thing is using the console to print some status on the console. `con_endl` is a _normal_ message that has a line break in the end. Check out iConsole.h for more interfaces like con_assert, con_debug, con_err, con_warn and more.
 
 The second line is way more interessting. It's about registering a callback to the main loop of our application.
 
@@ -72,6 +72,39 @@ The second line is way more interessting. It's about registering a callback to t
 
 It creates a delegate with the method `onHandle` of `this` instance and passes it the a register method of our singleton instance of the class iApplication. Internally the delegate will be bound to an event. And when ever this event is triggered the delegate will be called (it's basically something like a signal and slot mechanism).
 
+In the destructor of our class you can see the the handle being unregistered again. This way we keep every thing consistent for a clean shutdown.
 
+Let's have a look at the next method called run.
 
-TODO
+    void FirstSteps::run()
+    {
+        con_endl("run");
+
+        // starts the applications endless loop
+	iApplication::getInstance().run();
+    }
+
+It basically does only one thing. It calls the applications run method which contains the main loop of Igor. `run` will not return until we tell Igor to stop. And we gonna do that in our last method called onHandle.
+
+As said before the onHandle method will be called by Igor every frame. So we just use this to simply let it run a few times controlled by a counter and then make Igor stop by calling `iApplication::getInstance().stop();`.
+
+    void FirstSteps::onHandle()
+    {
+        // since there is nothing to do for the application besides init and deinit some internal stuff
+        // the handle will be called es often as possible. which should be reflected in a verry high frame rate
+
+        // lets count
+        _counter++;
+
+        // print the counter
+        con_endl("handle " << _counter);
+    
+        if (_counter >= 5)
+        {
+            // breaks the applications endless loop
+            iApplication::getInstance().stop();
+            con_endl("ms since the programm started " << iTimer::getInstance().getTime() - _time);
+        }
+    }
+
+And that's already it. This is how we setup Igor, start and stop it again. For further questions please contact [tanzfisch](https://github.com/tanzfisch).
