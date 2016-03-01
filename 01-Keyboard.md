@@ -80,4 +80,5 @@ So basically when the window was closed we have to shutdown the application too.
 
 In an other scenario when we don't need a window that would be fine or course.
 
+Besides using events the Keyboard device's key states can be retrived any time directly from the iKeyboard class. See the Interface documentation for that.
 And that's it. This is how we setup a window and some keyboard event handlers/callbacks/delegates. For further questions please contact [tanzfisch](https://github.com/tanzfisch).
