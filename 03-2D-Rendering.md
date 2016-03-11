@@ -136,6 +136,7 @@ On the deinit end we destroy the created materials ...
     _materialWithoutDepthTest = 0;
 
 ... and destroy the font and the sprite and release the textures.
+
     // release some textures. otherwhise you will get a reminder of possible mem leak
     if (_logo != nullptr)
     {
