@@ -22,7 +22,7 @@ Let's directly jump to the init() method. When it comes to rendering we need to 
 
 And because we want to render 2D we setup the view using setOrthogonal using the same resolution as the window client rectangle has. What we want to render happens all in the onRender callback we register here to the view and implement later in this exmaple.
 
-Let's skip the window opening - you should know that by know from the examples before - and go to the first call of the iTextureResourceFactory. This factory is where we get our texture from. To just load a texture we call loadFile like this.
+Let's skip the window opening - you should know that by now from the examples before - and go to the first call of the iTextureResourceFactory. This factory is where we get our texture from. To just load a texture we call loadFile like this.
 
     // load the background tile texture
     _backgroundTexture = iTextureResourceFactory::getInstance().loadFile("WidgetThemePattern.png");
