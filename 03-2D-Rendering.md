@@ -123,10 +123,12 @@ For rendering anything in Igor we need to set up a couple of materials. Basicall
     iMaterialResourceFactory::getInstance().getMaterial(_materialWithoutDepthTest)->getRenderStateSet().setRenderState(iRenderState::DepthTest, iRenderStateValue::Off);
 
 No it's time to load the requested textures by doing a flush in the iTextureResourceFactory. So technically this is not asynchronous loading of textures. And that is correct but this way you can choose whether to just make a flush between level loading or run it in a separate thread to continuously loading/unloading textures in the background. The last scenario is easiest by just creating iTaskFlushTextures and add it in to the iTaskManager.
+
     // load requested textures
     iTextureResourceFactory::getInstance().flush();
 
 On the deinit end we destroy the created materials ...
+
     // release materials (optional)
     iMaterialResourceFactory::getInstance().destroyMaterial(_materialWithTextureAndBlending);
     _materialWithTextureAndBlending = 0;
@@ -155,6 +157,7 @@ On the deinit end we destroy the created materials ...
     _dummyTexture = nullptr;
 
 Next interessting part in the example is the onHandle implementation which is called before every render frame. And inside of that the updateParticles method. Basically we manipulate the start velocity of the particles over time based on a 2D perlin noise function and than we call the particle systems handle which updates the particles position.
+
     // manipulates particles initial velocity over time
     iaVector2f velocity(12, 0);
     float32 emitangle = _perlinNoise.getValue(_particleAnimatioValue * 0.05, 3) + 0.1;
@@ -165,7 +168,9 @@ Next interessting part in the example is the onHandle implementation which is ca
 
     // calls particles iteration
     _particleSystem.handle();
+
 And now we have a look at the rendering which happens in the onRender method. Since Igor is based on OpenGL we have to setup the OpenGL matrices first in order to see anything we are going to render.
+
     // since the model matrix is by default an identity matrix which would cause all our 2d rendering end up at depth zero
     // and the near clipping plane of our frustum can't be zero we have to push the scene a bit away from zero (e.g. -30 just a random number with no meaning)
     iaMatrixf matrix;
@@ -174,6 +179,7 @@ And now we have a look at the rendering which happens in the onRender method. Si
     iRenderer::getInstance().setModelMatrix(matrix);
 
 Now that the matrices are set up we can besically just switch between materials and colors and directly use all the 2d rendering methods the iRenderer provides. So for rendering our tiled background texture we call ...
+
     // set a textured material and draw the tiles texture as background
     iMaterialResourceFactory::getInstance().setMaterial(_materialWithTexture);
     iRenderer::getInstance().setColor(iaColor4f(1, 1, 1, 1));
@@ -202,33 +208,45 @@ Now that the matrices are set up we can besically just switch between materials 
             iRenderer::getInstance().drawPoint(230 + x * 10, 20 + y * 10);
         }
     }
+
 ... and this is how we draw a sprite ...
+
     // change material again to textured an draw the logo
     iMaterialResourceFactory::getInstance().setMaterial(_materialWithTextureAndBlending);
     iRenderer::getInstance().setColor(iaColor4f(1, 1, 1, 1));
     iRenderer::getInstance().drawSprite(_logo, _logoPosition._x, _logoPosition._y, _logoRotationAngle, 1.5f, 1.5f);
+
 ... and a regular texture ...
+
     // draw the texture that we could not load at startup
     iRenderer::getInstance().setColor(iaColor4f(1, 1, 1, 1));
     iRenderer::getInstance().drawTexture(10, 170, 410, 150, _dummyTexture);
+
 ... and the particle system (please notice the rainbow at the end)...
+
     // draw the particles
     iRenderer::getInstance().setColor(iaColor4f(0, 1, 0, 0.5));
     iRenderer::getInstance().bindTexture(_particleTexture, 0);
     iRenderer::getInstance().drawParticles(-10, _window.getClientHeight() - 150, 0, _particleSystem.getParticles(), _particleSystem.getParticleCount(), &_rainbow);
+
 .. draw some text from wikipedia about OpenGL ...
+
     // draw some text from wikipedia
     iaString wikipediaOpenGL = "OpenGL (Open Graphics Library) ist eine Spezifikation fuer eine plattform- und programmiersprachenunabhaengige Programmierschnittstelle zur Entwicklung von 2D- und 3D-Computergrafik. Der OpenGL-Standard beschreibt etwa 250 Befehle, die die Darstellung komplexer 3D-Szenen in Echtzeit erlauben. Zudem koennen andere Organisationen (zumeist Hersteller von Grafikkarten) proprietaere Erweiterungen definieren. Wikipedia";
     iRenderer::getInstance().setFont(_font);
     iRenderer::getInstance().setFontSize(15.0f);
     iRenderer::getInstance().setColor(iaColor4f(0, 0, 0, 1));
     iRenderer::getInstance().drawString(600, 100, wikipediaOpenGL, -30, 400);
+
 ... and render the spline ...
+
     // draw spline
     iMaterialResourceFactory::getInstance().setMaterial(_materialWithoutDepthTest);
     iRenderer::getInstance().setColor(iaColor4f(1, 0, 0.5, 1));
     iRenderer::getInstance().drawLineStrip(_spline.getSpline());
+
 .. and some perlin nioise based 2D graph.
+
     // draw random graph in the upper right corner
     iRenderer::getInstance().setColor(iaColor4f(0, 0, 0, 1));
     iRenderer::getInstance().drawRectangle(_window.getClientWidth() - 260, 10, 250, 150);
