@@ -186,7 +186,9 @@ Now that the matrices are set up we can besically just switch between materials 
     iMaterialResourceFactory::getInstance().setMaterial(_materialWithTexture);
     iRenderer::getInstance().setColor(iaColor4f(1, 1, 1, 1));
     iRenderer::getInstance().drawTextureTiled(0, 0, _window.getClientWidth(), _window.getClientHeight(), _backgroundTexture);
+
 ... and to draw some non textured primitives we call ...
+
     // set non textured material and draw some primitves
     iMaterialResourceFactory::getInstance().setMaterial(_materialWithoutDepthTest);
     iRenderer::getInstance().setColor(iaColor4f(0, 0, 0, 1));
