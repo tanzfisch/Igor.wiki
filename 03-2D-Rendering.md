@@ -8,6 +8,7 @@ The code for this example can be found in the folder examples/03 2D. In a vs[ver
 
 # Example2D class
 Let's directly jump to the init() method. When it comes to rendering we need to set up our window with a view to render to.
+
     // define a view
     // switch of the clear color step because we will use a tiled background so there is no need to clear the framebuffer every frame
     _view.setClearColor(false);
@@ -18,6 +19,7 @@ Let's directly jump to the init() method. When it comes to rendering we need to 
     _view.registerRenderDelegate(RenderDelegate(this, &Example2D::onRender));
     // add the view to the window
     _window.addView(&_view);
+
 And because we want to render 2D we setup the view using setOrthogonal using the same resolution as the window client rectangle has. What we want to render happens all in the onRender callback we register here to the view and implement later in this exmaple.
 
 Let's skip the window opening - you should know that by know from the examples before - and go to the first call of the iTextureResourceFactory. This factory is where we get our texture from. To just load a texture we call loadFile like this.
