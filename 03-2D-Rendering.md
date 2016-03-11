@@ -3,6 +3,6 @@ The 2D example shows how to use the draw callback loading textures and draw some
 
 ![2D Example](https://github.com/tanzfisch/Igor/blob/gh-pages/screenshots/2DExample.png)
 
-The code for this example can be found in the folder examples/OpenGL2D.
+The code for this example can be found in the folder examples/03 2D.
 
 TODO
