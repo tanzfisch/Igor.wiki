@@ -103,5 +103,3 @@ Similar to the switch node. Is the LOD switch node. Again it has multiple childr
     // and add the lod trigger to the scene by attaching it to the camera. there can be multiple LOD triggers and any lod switch can react on any lod trigger
     camera->insertNode(lodtrigger);
 
-
-TODO
