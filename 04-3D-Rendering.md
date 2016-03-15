@@ -15,6 +15,7 @@ In this example we have some user inputs. Following a list.
 * press **F1** for print the current scene to the console
 * press **ESC** to quit
 
+#Code
 Let's start with initializing the scene inside the init method. Igor can handle multiple scenes but most of the time one is enough. In order to make Igot display a scene on screen we need to bind it to a view which was added to a window.
 
     // init scene
