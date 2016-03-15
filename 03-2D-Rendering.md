@@ -6,7 +6,7 @@ The code for this example can be found in the folder examples/03 2D. In a vs[ver
 
 ![2D Example](https://github.com/tanzfisch/Igor/blob/gh-pages/screenshots/2DExample.png)
 
-# Example2D class
+# Code
 Let's directly jump to the init() method. When it comes to rendering we need to set up our window with a view to render to.
 
     // define a view
