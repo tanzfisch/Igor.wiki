@@ -6,6 +6,15 @@ The code for this example can be found in the folder examples/04 3D. In a vs[ver
 
 ![2D Example](https://github.com/tanzfisch/Igor/blob/gh-pages/screenshots/3DExample.png)
 
+#Interaction
+In this example we have some user inputs. Following a list.
+* hold left mouse button and move to rotate the camera around the origin of the scene
+* hold right mouse button and move to rotate a group of models around the origin
+* use mouse wheel to change distance of camera to origin (so you can see the change in LOD)
+* press **Space** to toggle the switch node
+* press **F1** for print the current scene to the console
+* press **ESC** to quit
+
 Let's start with initializing the scene inside the init method. Igor can handle multiple scenes but most of the time one is enough. In order to make Igot display a scene on screen we need to bind it to a view which was added to a window.
 
     // init scene
@@ -103,3 +112,50 @@ Similar to the switch node. Is the LOD switch node. Again it has multiple childr
     // and add the lod trigger to the scene by attaching it to the camera. there can be multiple LOD triggers and any lod switch can react on any lod trigger
     camera->insertNode(lodtrigger);
 
+Let's add also a sky box as background for better orientation.
+
+    // create a skybox
+    iNodeSkyBox* skyBoxNode = static_cast<iNodeSkyBox*>(iNodeFactory::getInstance().createNode(iNodeType::iNodeSkyBox));
+    // set it up with the default skybox texture
+    skyBoxNode->setTextures(
+        "skybox_default/front.png",
+        "skybox_default/back.png",
+        "skybox_default/left.png",
+        "skybox_default/right.png",
+        "skybox_default/top.png",
+        "skybox_default/bottom.png");
+    // manipulate the texture scale so we can see the repeating pattern of the textures
+    skyBoxNode->setTextureScale(10);
+    // create a material for the sky box because the default material for all iNodeRender and deriving classes has no textures and uses depth test
+    _materialSkyBox = iMaterialResourceFactory::getInstance().createMaterial();
+    iMaterialResourceFactory::getInstance().getMaterial(_materialSkyBox)->getRenderStateSet().setRenderState(iRenderState::DepthTest, iRenderStateValue::Off);
+    iMaterialResourceFactory::getInstance().getMaterial(_materialSkyBox)->getRenderStateSet().setRenderState(iRenderState::Texture2D0, iRenderStateValue::On);
+    iMaterialResourceFactory::getInstance().getMaterialGroup(_materialSkyBox)->setOrder(iMaterial::RENDER_ORDER_EARLY);
+    iMaterialResourceFactory::getInstance().getMaterialGroup(_materialSkyBox)->getMaterial()->setName("SkyBox");
+    // set that material
+    skyBoxNode->setMaterial(_materialSkyBox);
+    // and add it to the scene
+    _scene->getRoot()->insertNode(skyBoxNode);
+
+And also switch the light on.
+
+    // setup light
+    // transform node for the lights orientation
+    iNodeTransform* directionalLightRotate = static_cast<iNodeTransform*>(iNodeFactory::getInstance().createNode(iNodeType::iNodeTransform));
+    // keep transform node id so we can manipulate the light's position later
+    _directionalLightRotate = directionalLightRotate->getID();
+    // transform node for the lights distance to the origin
+    iNodeTransform* directionalLightTranslate = static_cast<iNodeTransform*>(iNodeFactory::getInstance().createNode(iNodeType::iNodeTransform));
+    directionalLightTranslate->translate(100, 100, 100);
+    // the light node
+    iNodeLight* lightNode = static_cast<iNodeLight*>(iNodeFactory::getInstance().createNode(iNodeType::iNodeLight));
+    lightNode->setAmbient(iaColor4f(0.3f, 0.3f, 0.3f, 1.0f));
+    lightNode->setDiffuse(iaColor4f(0.8f, 0.8f, 0.8f, 1.0f));
+    lightNode->setSpecular(iaColor4f(1.0f, 1.0f, 1.0f, 1.0f));
+    // insert light to scene
+    _scene->getRoot()->insertNode(directionalLightRotate);
+    directionalLightRotate->insertNode(directionalLightTranslate);
+    directionalLightTranslate->insertNode(lightNode);
+
+For Manipulating the transform nodes have a look at onMouseWheel and onMouseMoved.
+And that's it. For further questions please contact [tanzfisch](https://github.com/tanzfisch).
