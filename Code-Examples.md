@@ -17,5 +17,3 @@
 [[08 Game]]
 
 [[09 Widgets]]
-
-[[Voxel Example]]
