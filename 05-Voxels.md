@@ -36,7 +36,7 @@ Clear the voxel data and switch to uncompressed mode for faster access.
         // switch to uncompressed voxel data. a little more speed for much more memory usage
         _voxelData->setMode(iaRLEMode::Uncompressed);
 
-Define some threasholds for metaballs and caves.
+Define some thresholds for metaballs and caves.
 
         // define some threasholds to describe the surface of caves
         const float64 from = 0.444;
