@@ -3,6 +3,6 @@ So in the voxel example we basically learn two things. One is how to use the cla
 
 ![Voxel Example](https://github.com/tanzfisch/Igor/blob/gh-pages/screenshots/VoxelExample.png)
 
-The code for this example can be found in the folder examples/Voxels.
+The code for this example can be found in the folder examples/05 Voxels.
 
 TODO
