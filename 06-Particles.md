@@ -7,8 +7,8 @@ The code for this example can be found in the folder examples/06 Particles. In a
 ![2D Example](https://github.com/tanzfisch/Igor/blob/gh-pages/screenshots/Particles.png)
 
 #Interaction
-*Press left mouse button and drag to rotate the camera position around center of interest.
-*Press **Space** to pause the particle systems
+* Press left mouse button and drag to rotate the camera position around center of interest.
+* Press **Space** to pause the particle systems
 
 #Code
 Well Particles is something you really don't want to configure in code. There fore in future version we can configure it using the ModelViewer and load it like model data later in the the scene. Until that here just one from the numerous particle systems within the example code.
