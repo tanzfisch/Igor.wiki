@@ -8,7 +8,7 @@ The code for this example can be found in the folder examples/06 Particles. In a
 
 #Interaction
 * Press left mouse button and drag to rotate the camera position around center of interest.
-* Press **Space** to pause the particle systems
+* Press **Space** to pause and continue the particle systems
 
 #Code
 Well Particles is something you really don't want to configure in code. There fore in future version we can configure it using the ModelViewer and load it like model data later in the the scene. Until that here just one from the numerous particle systems within the example code.
@@ -31,13 +31,17 @@ Next gradient defines that at any time the emission rate will be 4 particles per
     iGradientui emission;
     emission.insertValue(0.0, 4);
 
-Now we define the starting velocity of the particles
+Now we define the starting velocity of the particles that varies between 0.4 and 0.7.
 
     iGradientVector2f velocity;
     velocity.insertValue(0.0, iaVector2f(0.4, 0.7));
 
+And finally the size of the particles between 3.0 and 4.0.
+
     iGradientVector2f startSize;
     startSize.insertValue(0.0, iaVector2f(3.0, 4.0));
+
+So the data is set now we create the particle system it self and set a couple of parameters and put in the gradients we just defined.
 
     iNodeParticleSystem* particleSystem = static_cast<iNodeParticleSystem*>(iNodeFactory::getInstance().createNode(iNodeType::iNodeParticleSystem));
     _particleSystemIDs.push_back(particleSystem->getID());
@@ -54,16 +58,24 @@ Now we define the starting velocity of the particles
     particleSystem->setVorticityConfinement(0.05);
     particleSystem->setVortexRange(10.0, 15.0);
     particleSystem->setVortexApperanceIntervall(5);
+
+Put it in the scene root and start it (it does not have to be under the root node).
+
     _scene->getRoot()->insertNode(particleSystem);
     particleSystem->start();
+
+We also need an emitter otherwise nothing will happen and tell the particle system to use it. It is allowed for multiple particle systems to use the same emitter. In this case we define the emitter as a disc of size 3 which by default points up.
 
     iNodeEmitter* emitter = static_cast<iNodeEmitter*>(iNodeFactory::getInstance().createNode(iNodeType::iNodeEmitter));
     particleSystem->setEmitter(emitter->getID());
     emitter->setType(iEmitterType::Disc);
     emitter->setSize(3);
 
+Using a transform to position the emitter where it suits us. and put all together in to the scene.
+
     iNodeTransform* transform = static_cast<iNodeTransform*>(iNodeFactory::getInstance().createNode(iNodeType::iNodeTransform));
     transform->translate(-2, -4, 40);
     transform->insertNode(emitter);
     _scene->getRoot()->insertNode(transform);
 
+And that's it. For further questions please contact [tanzfisch](https://github.com/tanzfisch).
