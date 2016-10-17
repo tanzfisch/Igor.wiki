@@ -12,4 +12,10 @@ The code for this example can be found in the folder examples/10 L-Systems. In a
 * Press **Space** to regenerate plants
 
 #Code
+All the meat about how to use the iLSystem class is in the methods initStyle1, initStyle2 and initStyle3. We will only have a closer look at one of them because they are mostly the same except for the values ins use.
 
+The first line is a typical replacement rule F will be remove with FF.
+
+    _lSystem.addRule('F', "FF");
+
+TODO
