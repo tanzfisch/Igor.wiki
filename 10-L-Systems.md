@@ -65,4 +65,4 @@ Next we generate a skeleton based on the generated sentence. We basically iterat
 
 And last we traverse through the skeleton tree and generate the mesh by adding stems, buds or flowers to some mesh builders.
 
-All this can be done of course more efficient and better looking but the tutorial was meant to show the iLSystem class.
+All this can be done of course more efficient and better looking but the tutorial was meant to show primarily the iLSystem class. Feel free to change it as you wish and if you have further questions please contact [tanzfisch](https://github.com/tanzfisch).
