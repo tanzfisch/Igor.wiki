@@ -1,5 +1,5 @@
 # Introduction
-The L-System example shows how to set up L-Systems and generate meshs from them by using the iModelDataIO interface.
+The L-System example shows how to set up L-Systems and generate meshs from them by using a skeleton and the iModelDataIO interface.
 
 # Build
 The code for this example can be found in the folder examples/10 L-Systems. In a vs[ver] sub folder you will find a visual studio solution which contains example project but also all dependent projects. So you just open this one and than build and start. If everything went right you gonna see the following screen. If not please don't hesitate to contact [tanzfisch](https://github.com/tanzfisch).
@@ -61,8 +61,6 @@ For generating the L-System sentence we just call the following function. The fi
 
     iaString sentence = lSystem->generate(plantInformation->_axiom, plantInformation->_iterations, _rand.getNext());
 
-Next we generate a skeleton based on the generated sentence. We basically iterate through the sentence and based on the symbols we find we create bones make transformations or attach custom values to the bones. All that can be found in PlantMeshGenerator::generateSkeleton.
-
-And last we traverse through the skeleton tree and generate the mesh by adding stems, buds or flowers to some mesh builders.
+Next we generate a skeleton based on the generated sentence. We basically iterate through the sentence and based on the symbols we find we create bones make transformations or attach custom values to the bones. All that can be found in PlantMeshGenerator::generateSkeleton but will not discussed in this tutorial in detail. And last we traverse through the skeleton tree and generate the mesh by adding stems, buds or flowers.
 
 All this can be done of course more efficient and better looking but the tutorial was meant to show primarily the iLSystem class. Feel free to change it as you wish and if you have further questions please contact [tanzfisch](https://github.com/tanzfisch).
