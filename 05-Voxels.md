@@ -6,11 +6,11 @@ The code for this example can be found in the folder examples/05 Voxels. In a vs
 
 ![Voxel Example](https://github.com/tanzfisch/Igor/blob/gh-pages/screenshots/VoxelExample.png)
 
-#Interaction
+# Interaction
 * click left and drag to rotate the camera around the point of interest
 * press space to generate new voxel data
 
-#Code
+# Code
 The most interesting parts in this example happen in the method generateVoxelData() and the class VoxelTerrainMeshGenerator. We start with generateVoxelData() because it initiates everything.
 
 So first thing is to alloc some memory for the voxel data by creating a iVoxelData obejct and initializing it with the size we need.
@@ -198,5 +198,13 @@ And last but not least here is how we initialize our custom input parameters for
     // and add to scene
     voxelMeshTransform->insertNode(voxelMeshModel);
     _scene->getRoot()->insertNode(voxelMeshTransform);
+
+# Additional Information
+Since the engine is capable of double precision size worlds we need to do an additional step that is kind of a workaround. At the bottom of the init method you can find the following lines.
+
+    // ok this one is kind of a workaround. In order to handle huge worlds beyond float precision we internally mess around with world positions.
+    // in consequence the world positions that end up in the shader are not valid. They are relative to the camera position. To compensate we can 
+    // set the world grid resolution here. It basically makes a modulo on the world coordinates so they never exceed float precision. 
+    iRenderer::getInstance().setWorldGridResolution(1000.0);
 
 And that's it. For further questions please contact [tanzfisch](https://github.com/tanzfisch).
