@@ -204,7 +204,7 @@ Since the engine is capable of double precision size worlds we need to do an add
 
     // ok this one is kind of a workaround. In order to handle huge worlds beyond float precision we internally mess around with world positions.
     // in consequence the world positions that end up in the shader are not valid. They are relative to the camera position. To compensate we can 
-    // set the world grid resolution here. It basically makes a modulo on the world coordinates so they never exceed float precision. 
+    // set the world grid resolution here. It basically makes a modulo on the world coordinates so they never exceed float precision and are sort of usable again within a shader.
     iRenderer::getInstance().setWorldGridResolution(1000.0);
 
 And that's it. For further questions please contact [tanzfisch](https://github.com/tanzfisch).
