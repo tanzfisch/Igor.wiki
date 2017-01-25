@@ -106,4 +106,6 @@ As said before the onHandle method will be called by Igor every frame. So we jus
         }
     }
 
+As alternative to using iApplication::run which starts Igors main loop you can implement your own main loop and call iApplication::iterate in it. You can find an example for that in main.cpp.
+
 And that's already it. This is how we setup Igor, start and stop it again. For further questions please contact [tanzfisch](https://github.com/tanzfisch).
