@@ -33,8 +33,6 @@ Clear the voxel data and switch to uncompressed mode for faster access.
 
         // clear the voxel data
         _voxelData->clear();
-        // switch to uncompressed voxel data. a little more speed for much more memory usage
-        _voxelData->setMode(iaRLEMode::Uncompressed);
 
 Define some thresholds for metaballs and caves.
 
