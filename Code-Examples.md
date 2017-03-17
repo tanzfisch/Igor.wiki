@@ -1,10 +1,13 @@
 [[00 FirstSteps]]
+
 To show how to get your main loop running in two variations.
 
 [[01 Keyboard]]
+
 This example describes how to handle keyboard input
 
 [[02 Mouse]]
+
 This example describes how to handle mouse input
 
 [[03 2D Rendering]]
