@@ -1,9 +1,5 @@
 Welcome to the Igor wiki!
 
-nothing here yet ...
+Get to know Igor using the [[Code Examples]].
 
-[[Code Examples]]
-
-but you can follow me on [fb/IgorThreeD](https://www.facebook.com/IgorThreeD/)
-
-or [Igor's GitHub Page](http://tanzfisch.github.io/Igor/)
+Follow Igor on [facebook](https://www.facebook.com/IgorThreeD/) or visit Igor's [GitHub Page](http://tanzfisch.github.io/Igor/)
