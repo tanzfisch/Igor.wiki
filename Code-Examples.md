@@ -18,7 +18,7 @@
 
 [[09 Widgets]]
 
-[[10 L-Systems]]
+[[10 L-Systems]] - Shows how L-Systems can be used and a very basic variant how to generate meshs from it.
 
 [[11 Instancing]]
 
