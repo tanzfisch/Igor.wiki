@@ -4,19 +4,27 @@ To show how to get your main loop running in two variations.
 
 [[01 Keyboard]]
 
-This example describes how to handle keyboard input
+This example describes how to handle keyboard input.
 
 [[02 Mouse]]
 
-This example describes how to handle mouse input
+This example describes how to handle mouse input.
 
 [[03 2D Rendering]]
 
+Showing how to render a couple of simple elements in 2D.
+
 [[04 3D Rendering]]
+
+Basic 3D rendering and scene graph.
 
 [[05 Voxels]]
 
+Basic usage of Voxel to Mesh conversion.
+
 [[06 Particles]]
+
+Variation of particle effects showing variations of possibilities.
 
 [[07 Physics]]
 
