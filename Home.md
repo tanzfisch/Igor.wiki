@@ -1,5 +1,7 @@
 Welcome to the Igor wiki!
 
-Get to know Igor using the [[Code Examples]] or have a look in to the the doxygen [Documentation](http://tanzfisch.github.io/Igor/doxygen).
+The most direct way to get to know Igor is using the [[Code Examples]]. For an architectural overview visit the [[Architecture]] page and if you need some interface documentation you can read the doxygen generated [Documentation](http://tanzfisch.github.io/Igor/doxygen) or well read the code.
 
-You can also follow Igor on [facebook](https://www.facebook.com/IgorThreeD/).
+
+
+follow Igor on [facebook](https://www.facebook.com/IgorThreeD/).
