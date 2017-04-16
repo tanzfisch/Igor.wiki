@@ -10,9 +10,9 @@ And Igor has also a dependency to operating systems. Currently Igor only rund on
 
 ![Dependencies](https://github.com/tanzfisch/Igor/blob/gh-pages/pics/dependencies.png)
 
-The dependency to OpenAL does currently not apply because since the last reincarnation of this engine sound support was not reintegrated yet but of course will be integral part of Igor again.
+The dependency to OpenAL does currently not apply because since the last reincarnation of Igor sound support was not reintegrated yet but of course will be integral part of Igor again.
 
-And of course the dependency to Virtual Leak Detector is optional and can be activated by using the preprocessor directive `__USE_VLD__` when building IgorAux.
+And of course the dependency to Virtual Leak Detector is optional and can be activated by using the preprocessor directive `__USE_VLD__` when building Igor, IgorAux and OMPF.
 
 ## Libraries
 ### Igor
