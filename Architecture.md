@@ -40,7 +40,7 @@ OMPF currently supports the following kind of data chunks:
 * Physics Joints (planned)
 * Transform Node 64bit (planned)
 
-Under following link you can find the current version of the format definition. ![OMPF Documentation](https://github.com/tanzfisch/Igor/blob/master/doc/OMPF-Format.xlsx). The OMPF definition is still work in progress and there is no stable release yet.
+Under following link you can find the current version of the format definition. [OMPF Documentation](https://github.com/tanzfisch/Igor/blob/master/doc/OMPF-Format.xlsx). The OMPF definition is still work in progress and there is no stable release yet.
 
 ## Applications
 ### ModelViewer
