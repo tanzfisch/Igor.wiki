@@ -24,12 +24,12 @@ The Igor Auxiliary library contains Low level tools that are not specifically re
 OMPF is a library that implements import and export of Igor's own binary file format called OMPF. "OMPF" has no specific meaning other then it sounds cool. Why an own file format? Because every engine has it's own features and because of that it's own requirements to a data format. 
 
 OMPF currently supports the following kind of data chunks:
-* Group Node
-* Transform Node
+* Group
+* Transform 32bit
 * External Reference
-* Resource Paths
-* Meshs
-* Materials
+* Resource Path
+* Mesh
+* Material
 * Emitter
 * Particle System
 
