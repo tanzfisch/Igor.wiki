@@ -1,6 +1,6 @@
 # Modules
 
-Igor is made of multiple parts like libraries and applications that form a whole ecosystem that only in a whole really is of any use. The core of course is the main library called Igor and it can be used independently of e.g. the application ModelViewer but Igor's tools can be of great help to the development process too.
+Igor is made of multiple parts or modules like libraries and applications that form a whole ecosystem that only in a whole really is of any use. The core of course is the main library called Igor and it can be used independently of e.g. the application ModelViewer but Igor's tools can be of great help to the development process too.
 
 Igor tries to depend on as few 3rd party libraries as possible because having a lot of dependencies puts you in the mercy of 3rd parties and might result in long term maintenance and support problems. Also when ever Igor depends on a 3rd party it has to be open source to minimize these potential 3rd party problems.
 
