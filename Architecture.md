@@ -6,7 +6,7 @@ Igor tries to depend on as few 3rd party libraries as possible but in cases that
 
 The dependency to OpenAL does currently not apply because since the last reincarnation of this engine sound support was not reintegrated yet but of course will be integral part of Igor again.
 
-And of course the dependency to Virtual Leak Detector is optional and can be activated by using the preprocessor directive __USE_VLD__ when building IgorAux.
+And of course the dependency to Virtual Leak Detector is optional and can be activated by using the preprocessor directive `__USE_VLD__` when building IgorAux.
 
 ## Libraries
 ### Igor
