@@ -14,7 +14,7 @@ The dependency to OpenAL does currently not apply because since the last reincar
 
 And of course the dependency to Virtual Leak Detector is optional and can be activated by using the preprocessor directive `__USE_VLD__` when building Igor, IgorAux and OMPF.
 
-## Libraries
+## Libraries Overview
 ### Igor
 
 The Igor library is the core of the Igor game engine. It contains resource management (like textures, models, tasks), the scene graph which you can understand as a projection of what ever the application works with in to the engine, some input output options and at last some rudimentary support for Entities (not a ECS).
@@ -41,7 +41,7 @@ OMPF currently supports the following kind of data chunks:
 
 Under following link you can find the current version of the format definition. [OMPF Documentation](https://github.com/tanzfisch/Igor/blob/master/doc/OMPF-Format.xlsx). The OMPF definition is still work in progress and there is no stable release yet.
 
-## Applications
+## Applications Overview
 ### ModelViewer
 
 The ModelViewer is a tool to view and manipulate model or scene data.
@@ -51,3 +51,5 @@ Current Supported formats are:
 * Wavefront OBJ import
 
 ### OBJ2OMPF
+
+It's a command line tool to convert wavefront OBJ  files in to the OMPF format.
