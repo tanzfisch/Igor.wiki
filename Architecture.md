@@ -21,9 +21,34 @@ The Igor Auxiliary library contains Low level tools that are not specifically re
 
 ### OMPF
 
-OMPF is a library that implements import and export of Igor's own binary file format called OMPF. "OMPF" has no specific meaning other then it sounds cool. Why an own file format? Because every engine has it's own features and because of that it's own requirements to a data format.
+OMPF is a library that implements import and export of Igor's own binary file format called OMPF. "OMPF" has no specific meaning other then it sounds cool. Why an own file format? Because every engine has it's own features and because of that it's own requirements to a data format. 
+
+OMPF currently supports the following kind of data chunks:
+* Group Node
+* Transform Node
+* External Reference
+* Resource Paths
+* Meshs
+* Materials
+* Emitter
+* Particle System
+* Switch Node (planned)
+* LOD Switch Node (planned)
+* LOD Trigger Node (planned)
+* Physics Collision (planned)
+* Physics Body (planned)
+* Physics Joints (planned)
+* Transform Node 64bit (planned)
+
 Under following link you can find the current version of the format definition. ![OMPF Documentation](https://github.com/tanzfisch/Igor/blob/master/doc/OMPF-Format.xlsx). The OMPF definition is still work in progress and there is no stable release yet.
 
 ## Applications
 ### ModelViewer
+
+The ModelViewer is a tool to view and manipulate model or scene data.
+
+Current Supported formats are:
+* OMPF import/export
+* Wavefront OBJ import
+
 ### OBJ2OMPF
