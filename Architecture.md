@@ -1,6 +1,12 @@
 # Modules
 
-Igor tries to depend on as few 3rd party libraries as possible but in cases that are too common to write it all over again or if it's not within the author's expertise it has to. In the following diagram you can see all the dependencies of Igor. Dependencies to the operating system are left out because it's not relevant except that Igor currently runs only on Windows. Maybe in future Linux will be supported as it was in the beginning of this engine.
+Igor is made of multiple parts like libraries and applications that form a whole ecosystem that only in a whole really is of any use. The core of course is the main library called Igor and it can be used independently of e.g. the application ModelViewer but Igor's tools can be of great help to the development process too.
+
+Igor tries to depend on as few 3rd party libraries as possible because having a lot of dependencies puts you in the mercy of 3rd parties and might result in long term maintenance and support problems. Also when ever Igor depends on a 3rd party it has to be open source to minimize these potential 3rd party problems.
+
+What does Igor depend on? Well in cases that are too common like an XML reader it would be silly to write it all over again so Igor depends on TinyXML. Or if it is not within the author's expertise like with physics Igor depends on Newton Dynamics.
+
+And Igor has also a dependency to operating systems. Currently Igor only rund on Windows but as it did in an incarnation before Igor will support Linux again one day.
 
 ![Dependencies](https://github.com/tanzfisch/Igor/blob/gh-pages/pics/dependencies.png)
 
