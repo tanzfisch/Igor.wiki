@@ -32,13 +32,6 @@ OMPF currently supports the following kind of data chunks:
 * Materials
 * Emitter
 * Particle System
-* Switch Node (planned)
-* LOD Switch Node (planned)
-* LOD Trigger Node (planned)
-* Physics Collision (planned)
-* Physics Body (planned)
-* Physics Joints (planned)
-* Transform Node 64bit (planned)
 
 Under following link you can find the current version of the format definition. [OMPF Documentation](https://github.com/tanzfisch/Igor/blob/master/doc/OMPF-Format.xlsx). The OMPF definition is still work in progress and there is no stable release yet.
 
