@@ -2,9 +2,9 @@
 
 Igor is made of multiple parts or modules like libraries and applications that form a whole ecosystem that only in a whole really is getting you productive. The core of course is the main library called Igor and it can be used independently of Igor's tools (e.g. ModelViewer) but they can be of great help to the development process.
 
-Igor tries to depend on as few 3rd party libraries as possible because having a lot of dependencies puts you in the mercy of 3rd parties and might result in long term maintenance and support problems. Also when ever Igor depends on a 3rd party it has to be open source to minimize these potential 3rd party problems.
+Igor tries to depend on as few 3rd party libraries as possible because having a lot of dependencies puts you in the mercy of 3rd parties and might result in long term maintenance and support problems. Also when ever Igor depends on a 3rd party it has to be open source to minimize these potential 3rd party problems. So in general Igor would always prefer making over buying if you put it in business terms.
 
-What does Igor depend on? Well in cases that are too common like an XML reader it would be silly to write it all over again so Igor depends on TinyXML. Or if it is not within the author's expertise like with physics Igor depends on Newton Dynamics.
+What does Igor depend on? Well in cases that are too common like an XML reader it would be silly to write it all over again so Igor depends e.g. on TinyXML. Or if it is not within the author's expertise like with physics Igor depends on Newton Dynamics.
 
 And Igor has also a dependency to operating systems. Currently Igor only rund on Windows but as it did in an incarnation before Igor will support Linux again one day.
 
