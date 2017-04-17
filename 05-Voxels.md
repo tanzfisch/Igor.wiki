@@ -6,6 +6,8 @@ The code for this example can be found in the folder examples/05 Voxels. In a vs
 
 ![Voxel Example](https://github.com/tanzfisch/Igor/blob/gh-pages/screenshots/VoxelExample.png)
 
+There is also a youtube clip [Voxel Example](https://youtu.be/EHBsmCx6gBM).
+
 # Interaction
 * click left and drag to rotate the camera around the point of interest
 * press space to generate new voxel data
