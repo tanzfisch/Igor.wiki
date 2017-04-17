@@ -6,6 +6,8 @@ The code for this example can be found in the folder examples/10 L-Systems. In a
 
 ![L-System Example](https://github.com/tanzfisch/Igor/blob/gh-pages/screenshots/L-Systems.png)
 
+There is also a youtube clip [L-System Example](https://youtu.be/5qK0ee4xTug).
+
 #Interaction
 * Press **Left Mouse Button** and drag to rotate the camera position around center of interest.
 * Use **Mouse Wheel** to zoom in and out
